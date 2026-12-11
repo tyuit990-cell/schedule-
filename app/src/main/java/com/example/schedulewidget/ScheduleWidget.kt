@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
+import androidx.glance.LocalContext
 import androidx.glance.LocalSize
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
@@ -60,6 +61,7 @@ class ScheduleWidget : GlanceAppWidget() {
 @Composable
 private fun WidgetContent(s: UiState, style: WidgetStyle) {
     val wide = LocalSize.current.width >= 250.dp
+    val context = LocalContext.current
     val white = ColorProvider(Color.White)
     val soft = ColorProvider(Color.White.copy(alpha = 0.7f))
     val main = s.main
@@ -72,7 +74,7 @@ private fun WidgetContent(s: UiState, style: WidgetStyle) {
             .background(ColorProvider(Color.White.copy(alpha = 0.45f)))
             .cornerRadius(26.dp)
             .padding(1.dp)
-            .clickable(actionStartActivity<MainActivity>())
+            .clickable(actionStartActivity(Intent(context, MainActivity::class.java)))
     ) {
         Row(
             modifier = GlanceModifier
